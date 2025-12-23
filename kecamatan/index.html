@@ -51,13 +51,11 @@
         <script src="data/DESAKEDIRI_12.js"></script>
         <script src="data/DESAPANGEBATAN_13.js"></script>
         <script src="data/PASIRKULON_14.js"></script>
-        <script src="data/rumah_15.js"></script>
-        <script src="data/RumahSaya_16.js"></script>
-        <script src="data/balaidesa_17.js"></script>
+        <script src="data/balaidesa_15.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[-7.456440909227829,109.10466365961608],[-7.323771798596316,109.3366923909672]]);
+        }).fitBounds([[-7.443063687872474,109.1338718213909],[-7.373104300554602,109.25623072268945]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -129,17 +127,17 @@
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
-        map.createPane('pane_GoogleMaps_0');
-        map.getPane('pane_GoogleMaps_0').style.zIndex = 400;
-        var layer_GoogleMaps_0 = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-            pane: 'pane_GoogleMaps_0',
+        map.createPane('pane_GoogleSatelliteHybrid_0');
+        map.getPane('pane_GoogleSatelliteHybrid_0').style.zIndex = 400;
+        var layer_GoogleSatelliteHybrid_0 = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            pane: 'pane_GoogleSatelliteHybrid_0',
             opacity: 1.0,
             attribution: '',
             minZoom: 1,
             maxZoom: 28,
         });
-        layer_GoogleMaps_0;
-        map.addLayer(layer_GoogleMaps_0);
+        layer_GoogleSatelliteHybrid_0;
+        map.addLayer(layer_GoogleSatelliteHybrid_0);
         function pop_KECAMATANKARANGLEWASS_1(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1742,7 +1740,7 @@
             return {
                 pane: 'pane_PASIRKULON_14',
                 opacity: 1,
-                color: 'rgba(56,128,54,1.0)',
+                color: 'rgba(38,89,128,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
@@ -1767,133 +1765,7 @@
         });
         bounds_group.addLayer(layer_PASIRKULON_14);
         map.addLayer(layer_PASIRKULON_14);
-        function pop_rumah_15(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['osm_id'] !== null ? autolinker.link(String(feature.properties['osm_id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['osm_type'] !== null ? autolinker.link(String(feature.properties['osm_type']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['access_roo'] !== null ? autolinker.link(String(feature.properties['access_roo']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['amenity'] !== null ? autolinker.link(String(feature.properties['amenity']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['building'] !== null ? autolinker.link(String(feature.properties['building']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['building_m'] !== null ? autolinker.link(String(feature.properties['building_m']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['capacity'] !== null ? autolinker.link(String(feature.properties['capacity']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['addr_stree'] !== null ? autolinker.link(String(feature.properties['addr_stree']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['addr_house'] !== null ? autolinker.link(String(feature.properties['addr_house']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['isced_leve'] !== null ? autolinker.link(String(feature.properties['isced_leve']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['roof_mater'] !== null ? autolinker.link(String(feature.properties['roof_mater']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_rumah_15_0() {
-            return {
-                pane: 'pane_rumah_15',
-                opacity: 1,
-                color: 'rgba(35,35,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(145,82,45,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_rumah_15');
-        map.getPane('pane_rumah_15').style.zIndex = 415;
-        map.getPane('pane_rumah_15').style['mix-blend-mode'] = 'normal';
-        var layer_rumah_15 = new L.geoJson(json_rumah_15, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_rumah_15',
-            layerName: 'layer_rumah_15',
-            pane: 'pane_rumah_15',
-            onEachFeature: pop_rumah_15,
-            style: style_rumah_15_0,
-        });
-        bounds_group.addLayer(layer_rumah_15);
-        map.addLayer(layer_rumah_15);
-        function pop_RumahSaya_16(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nama'] !== null ? autolinker.link(String(feature.properties['nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['alamat'] !== null ? autolinker.link(String(feature.properties['alamat']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_RumahSaya_16_0() {
-            return {
-                pane: 'pane_RumahSaya_16',
-        rotationAngle: 0.0,
-        rotationOrigin: 'center center',
-        icon: L.icon({
-            iconUrl: 'markers/RumahSaya_16.svg',
-            iconSize: [19.0, 19.0]
-        }),
-                interactive: true,
-            }
-        }
-        map.createPane('pane_RumahSaya_16');
-        map.getPane('pane_RumahSaya_16').style.zIndex = 416;
-        map.getPane('pane_RumahSaya_16').style['mix-blend-mode'] = 'normal';
-        var layer_RumahSaya_16 = new L.geoJson(json_RumahSaya_16, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_RumahSaya_16',
-            layerName: 'layer_RumahSaya_16',
-            pane: 'pane_RumahSaya_16',
-            onEachFeature: pop_RumahSaya_16,
-            pointToLayer: function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.marker(latlng, style_RumahSaya_16_0(feature));
-            },
-        });
-        bounds_group.addLayer(layer_RumahSaya_16);
-        map.addLayer(layer_RumahSaya_16);
-        function pop_balaidesa_17(feature, layer) {
+        function pop_balaidesa_15(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -1915,38 +1787,38 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_balaidesa_17_0() {
+        function style_balaidesa_15_0() {
             return {
-                pane: 'pane_balaidesa_17',
+                pane: 'pane_balaidesa_15',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/balaidesa_17.svg',
-            iconSize: [11.399999999999999, 11.399999999999999]
+            iconUrl: 'markers/balaidesa_15.svg',
+            iconSize: [7.6, 7.6]
         }),
                 interactive: true,
             }
         }
-        map.createPane('pane_balaidesa_17');
-        map.getPane('pane_balaidesa_17').style.zIndex = 417;
-        map.getPane('pane_balaidesa_17').style['mix-blend-mode'] = 'normal';
-        var layer_balaidesa_17 = new L.geoJson(json_balaidesa_17, {
+        map.createPane('pane_balaidesa_15');
+        map.getPane('pane_balaidesa_15').style.zIndex = 415;
+        map.getPane('pane_balaidesa_15').style['mix-blend-mode'] = 'normal';
+        var layer_balaidesa_15 = new L.geoJson(json_balaidesa_15, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_balaidesa_17',
-            layerName: 'layer_balaidesa_17',
-            pane: 'pane_balaidesa_17',
-            onEachFeature: pop_balaidesa_17,
+            dataVar: 'json_balaidesa_15',
+            layerName: 'layer_balaidesa_15',
+            pane: 'pane_balaidesa_15',
+            onEachFeature: pop_balaidesa_15,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.marker(latlng, style_balaidesa_17_0(feature));
+                return L.marker(latlng, style_balaidesa_15_0(feature));
             },
         });
-        bounds_group.addLayer(layer_balaidesa_17);
-        map.addLayer(layer_balaidesa_17);
+        bounds_group.addLayer(layer_balaidesa_15);
+        map.addLayer(layer_balaidesa_15);
         const url = {"Nominatim OSM": "https://nominatim.openstreetmap.org/search?format=geojson&addressdetails=1&",
         "France BAN": "https://api-adresse.data.gouv.fr/search/?"}
         var photonControl = L.control.photon({
@@ -2007,7 +1879,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESASUNYALANGU_2'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESASUNYALANGU_2'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2020,7 +1892,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESABABAKAN_3'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESABABAKAN_3'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2033,7 +1905,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESASINGASARI_4'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESASINGASARI_4'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2046,7 +1918,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAJIPANG_5'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAJIPANG_5'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2059,7 +1931,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAPASIRLOR_6'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAPASIRLOR_6'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2072,7 +1944,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAPASIRWETAN_7'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAPASIRWETAN_7'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2085,7 +1957,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAKARANGGUDEKULON_8'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAKARANGGUDEKULON_8'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2098,7 +1970,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAKARANGKEMIRI_9'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAKARANGKEMIRI_9'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2111,7 +1983,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESATAMANSARI_10'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESATAMANSARI_10'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2124,7 +1996,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAKARANGLEWASKIDUL_11'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAKARANGLEWASKIDUL_11'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2137,7 +2009,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAKEDIRI_12'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAKEDIRI_12'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2150,7 +2022,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAPANGEBATAN_13'});
+            layer.bindTooltip((layer.feature.properties['NAMOBJ'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['NAMOBJ']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_DESAPANGEBATAN_13'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2163,7 +2035,7 @@
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['DESA'] !== null?String('<div style="color: #323232; font-size: 11pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['DESA']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_PASIRKULON_14'});
+            layer.bindTooltip((layer.feature.properties['DESA'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['DESA']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_PASIRKULON_14'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
@@ -2171,27 +2043,27 @@
               i++;
         });
         var i = 0;
-        layer_balaidesa_17.eachLayer(function(layer) {
+        layer_balaidesa_15.eachLayer(function(layer) {
             var context = {
                 feature: layer.feature,
                 variables: {}
             };
-            layer.bindTooltip((layer.feature.properties['nama'] !== null?String('<div style="color: #323232; font-size: 10pt; font-weight: bold; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['nama']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_balaidesa_17'});
+            layer.bindTooltip((layer.feature.properties['nama'] !== null?String('<div style="color: #323232; font-size: 5pt; font-family: \'Open Sans\', sans-serif;">' + layer.feature.properties['nama']) + '</div>':''), {permanent: true, offset: [-0, -16], className: 'css_balaidesa_15'});
             labels.push(layer);
             totalMarkers += 1;
               layer.added = true;
               addLabel(layer, i);
               i++;
         });
-        resetLabels([layer_DESASUNYALANGU_2,layer_DESABABAKAN_3,layer_DESASINGASARI_4,layer_DESAJIPANG_5,layer_DESAPASIRLOR_6,layer_DESAPASIRWETAN_7,layer_DESAKARANGGUDEKULON_8,layer_DESAKARANGKEMIRI_9,layer_DESATAMANSARI_10,layer_DESAKARANGLEWASKIDUL_11,layer_DESAKEDIRI_12,layer_DESAPANGEBATAN_13,layer_PASIRKULON_14,layer_RumahSaya_16,layer_balaidesa_17]);
+        resetLabels([layer_DESASUNYALANGU_2,layer_DESABABAKAN_3,layer_DESASINGASARI_4,layer_DESAJIPANG_5,layer_DESAPASIRLOR_6,layer_DESAPASIRWETAN_7,layer_DESAKARANGGUDEKULON_8,layer_DESAKARANGKEMIRI_9,layer_DESATAMANSARI_10,layer_DESAKARANGLEWASKIDUL_11,layer_DESAKEDIRI_12,layer_DESAPANGEBATAN_13,layer_PASIRKULON_14,layer_balaidesa_15]);
         map.on("zoomend", function(){
-            resetLabels([layer_DESASUNYALANGU_2,layer_DESABABAKAN_3,layer_DESASINGASARI_4,layer_DESAJIPANG_5,layer_DESAPASIRLOR_6,layer_DESAPASIRWETAN_7,layer_DESAKARANGGUDEKULON_8,layer_DESAKARANGKEMIRI_9,layer_DESATAMANSARI_10,layer_DESAKARANGLEWASKIDUL_11,layer_DESAKEDIRI_12,layer_DESAPANGEBATAN_13,layer_PASIRKULON_14,layer_RumahSaya_16,layer_balaidesa_17]);
+            resetLabels([layer_DESASUNYALANGU_2,layer_DESABABAKAN_3,layer_DESASINGASARI_4,layer_DESAJIPANG_5,layer_DESAPASIRLOR_6,layer_DESAPASIRWETAN_7,layer_DESAKARANGGUDEKULON_8,layer_DESAKARANGKEMIRI_9,layer_DESATAMANSARI_10,layer_DESAKARANGLEWASKIDUL_11,layer_DESAKEDIRI_12,layer_DESAPANGEBATAN_13,layer_PASIRKULON_14,layer_balaidesa_15]);
         });
         map.on("layeradd", function(){
-            resetLabels([layer_DESASUNYALANGU_2,layer_DESABABAKAN_3,layer_DESASINGASARI_4,layer_DESAJIPANG_5,layer_DESAPASIRLOR_6,layer_DESAPASIRWETAN_7,layer_DESAKARANGGUDEKULON_8,layer_DESAKARANGKEMIRI_9,layer_DESATAMANSARI_10,layer_DESAKARANGLEWASKIDUL_11,layer_DESAKEDIRI_12,layer_DESAPANGEBATAN_13,layer_PASIRKULON_14,layer_RumahSaya_16,layer_balaidesa_17]);
+            resetLabels([layer_DESASUNYALANGU_2,layer_DESABABAKAN_3,layer_DESASINGASARI_4,layer_DESAJIPANG_5,layer_DESAPASIRLOR_6,layer_DESAPASIRWETAN_7,layer_DESAKARANGGUDEKULON_8,layer_DESAKARANGKEMIRI_9,layer_DESATAMANSARI_10,layer_DESAKARANGLEWASKIDUL_11,layer_DESAKEDIRI_12,layer_DESAPANGEBATAN_13,layer_PASIRKULON_14,layer_balaidesa_15]);
         });
         map.on("layerremove", function(){
-            resetLabels([layer_DESASUNYALANGU_2,layer_DESABABAKAN_3,layer_DESASINGASARI_4,layer_DESAJIPANG_5,layer_DESAPASIRLOR_6,layer_DESAPASIRWETAN_7,layer_DESAKARANGGUDEKULON_8,layer_DESAKARANGKEMIRI_9,layer_DESATAMANSARI_10,layer_DESAKARANGLEWASKIDUL_11,layer_DESAKEDIRI_12,layer_DESAPANGEBATAN_13,layer_PASIRKULON_14,layer_RumahSaya_16,layer_balaidesa_17]);
+            resetLabels([layer_DESASUNYALANGU_2,layer_DESABABAKAN_3,layer_DESASINGASARI_4,layer_DESAJIPANG_5,layer_DESAPASIRLOR_6,layer_DESAPASIRWETAN_7,layer_DESAKARANGGUDEKULON_8,layer_DESAKARANGKEMIRI_9,layer_DESATAMANSARI_10,layer_DESAKARANGLEWASKIDUL_11,layer_DESAKEDIRI_12,layer_DESAPANGEBATAN_13,layer_PASIRKULON_14,layer_balaidesa_15]);
         });
         </script>        
     </body>

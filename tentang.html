@@ -4,40 +4,113 @@
   <meta charset="UTF-8">
   <title>Tentang | Desa Pasir Kulon</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .about-container {
+      max-width: 900px;
+      margin: auto;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .about-photo {
+      flex: 1;
+      text-align: center;
+    }
+
+    .about-photo img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #000000;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .about-bio {
+      flex: 2;
+      background: #f9f9f9;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .about-bio h3 {
+      margin-top: 0;
+      color: #800000;
+    }
+
+    .bio-item {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .bio-item span {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .about-quote {
+      margin-top: 20px;
+      font-style: italic;
+      color: #555;
+      border-left: 4px solid #800000;
+      padding-left: 12px;
+    }
+  </style>
 </head>
 <body>
 
 <nav class="navbar">
   <a href="index.html">Beranda</a>
-  <a href="desa.html">Peta Desa</a>
   <a href="kecamatan.html">Peta Kecamatan</a>
-  <a href="tentang.html">Tentang</a>
+  <a href="desa.html">Peta Desa</a>
+  <a href="tentang.html" class="active">Tentang</a>
 </nav>
 
 <section class="content">
-  <h2>Tentang</h2>
-  <p>
-    Nama  : Aulia Khoerunnisa
-  </p>
-  <p>
-    NIM   : 24SA21A250
-  </p>
-  <p>
-    Kelas : SI24-KIPK
-  </p>
-  <p>
-    Geographic Information System
-  </p>
-  <p>
-    UNIVERSITAS AMIKOM PURWOKERTO
-  </p>
-  <p>
-    Website ini dibuat sebagai media informasi dan visualisasi
-    data geografis desa dan kecamatan berbasis WebGIS.
-  </p>
+  <h2>Tentang Pembuat</h2>
+
+  <div class="about-container">
+
+    <!-- FOTO -->
+    <div class="about-photo">
+      <!-- GANTI src DENGAN FOTO KAMU -->
+      <img src="/aulia.jpeg" alt="Foto Pembuat">
+    </div>
+
+    <!-- BIODATA -->
+    <div class="about-bio">
+      <h3>Aulia Khoerunnisa</h3>
+
+      <div class="bio-item">
+        <span>NIM :</span> 24SA21A250
+      </div>
+      <div class="bio-item">
+        <span>Program Studi :</span> Sistem Informasi
+      </div>
+      <div class="bio-item">
+        <span>Mata Kuliah :</span> Geographic Information System
+      </div>
+      <div class="bio-item">
+        <span>Universitas :</span> Universitas Amikom Purwokerto
+      </div>
+
+      <p class="about-quote">
+        “Website ini dibuat sebagai media informasi dan visualisasi data geografis
+        desa dan kecamatan berbasis WebGIS untuk mendukung pemahaman spasial
+        secara interaktif.”
+      </p>
+    </div>
+
+  </div>
 </section>
 
-<footer>© Aulia Khoerunnisa - 24SA21A250</footer>
+<footer>
+  © Aulia Khoerunnisa - 24SA21A250
+</footer>
 
 </body>
 </html>

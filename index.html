@@ -8,10 +8,18 @@
 <body>
 
 <nav class="navbar">
-  <a href="index.html">Beranda</a>
-  <a href="desa.html">Peta Desa</a>
-  <a href="kecamatan.html">Peta Kecamatan</a>
-  <a href="tentang.html">Tentang</a>
+  <!-- LOGO KIRI -->
+  <div class="nav-left">
+    <img src="logo.png" alt="Logo Desa" class="logo">
+  </div>
+
+  <!-- MENU TENGAH -->
+  <div class="nav-menu">
+    <a href="index.html" class="active">Beranda</a>
+    <a href="kecamatan.html">Peta Kecamatan</a>
+    <a href="desa.html">Peta Desa</a>
+    <a href="tentang.html">Tentang</a>
+  </div>
 </nav>
 
 <section class="hero">
@@ -101,7 +109,24 @@
   </div>
 </section>
 
-<footer>© Aulia Khoerunnisa - 24SA21A250</footer>
+<footer>
+  <p>© Aulia Khoerunnisa - 24SA21A250</p>
+  <p id="visitorCount">Jumlah Kunjungan: 0</p>
+</footer>
+
+<script>
+let count = localStorage.getItem("visitorCount");
+
+if (!count) {
+  count = 0;
+}
+
+count++;
+localStorage.setItem("visitorCount", count);
+
+document.getElementById("visitorCount").innerText =
+  "Jumlah Kunjungan: " + count;
+</script>
 
 </body>
 </html>

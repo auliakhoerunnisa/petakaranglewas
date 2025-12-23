@@ -2,42 +2,81 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Peta Desa | Pasir Kulon</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Peta Desa Pasir Kulon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* NAVBAR FLOATING */
+    .navbar {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      background: #800000;;
+      backdrop-filter: blur(6px);
+      border-radius: 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 1000;
+    }
+
+    /* BUTTON MENU */
+    .navbar a {
+      padding: 8px 16px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: white;
+      transition: all 0.25s ease;
+    }
+
+    .navbar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ACTIVE */
+    .navbar a.active {
+      background: #ffffff;
+      color: #800000;;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.25);
+      font-weight: 600;
+    }
+
+    /* MAP */
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
 </head>
 <body>
 
-<nav class="navbar">
-  <a href="index.html">Beranda</a>
-  <a href="desa.html">Peta Desa</a>
-  <a href="kecamatan.html">Peta Kecamatan</a>
-  <a href="tentang.html">Tentang</a>
-</nav>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html">Beranda</a>
+    <a href="kecamatan.html">Peta Kecamatan</a>
+    <a href="desa.html" class="active">Peta Desa</a>
+    <a href="tentang.html">Tentang</a>
+  </nav>
 
-<section class="content">
-  <h2>Peta Wilayah Desa Pasir Kulon</h2>
-  <p>
-    Halaman ini menampilkan peta wilayah administrasi Desa Pasir Kulon.
-  </p>
-</div>
-
-  <!-- GANTI DENGAN LINK WEBQGIS DESA -->
-  <iframe src="./desa/index.html"></iframe>
-</section>
-
-<footer>© Aulia Khoerunnisa - 24SA21A250</footer>
-
-<script>
-function searchLocationDesa() {
-  const q = document.getElementById("searchDesa").value;
-  if(q !== "") {
-    window.open(
-      "https://www.openstreetmap.org/search?query=" + q + " Pasir Kulon Karanglewas",
-      "_blank"
-    );
-  }
-}
-</script>
+  <!-- MAP -->
+  <iframe 
+    src="desa/index.html"
+    loading="lazy">
+  </iframe>
 
 </body>
 </html>
